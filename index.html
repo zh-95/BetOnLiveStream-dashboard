@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BetOnLiveStream - Dashboard Ispettore #5</title>
+  <style>
+    :root {
+      --bg: #1b1b1b;
+      --panel: #242424;
+      --panel-2: #2d2d2d;
+      --line: #3a3a3a;
+      --text: #f4f4ef;
+      --muted: #b5b5aa;
+      --soft: #7c7c72;
+      --blue: #60a5fa;
+      --green: #6ee7a8;
+      --yellow: #f6d365;
+      --orange: #fb923c;
+      --red: #f87171;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: var(--blue); }
+    code {
+      background: #171717;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: #bfdbfe;
+      padding: 1px 5px;
+    }
+    .wrap {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+    header.hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 22px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font-size: clamp(30px, 5vw, 54px); line-height: 1; }
+    h2 { margin-bottom: 14px; font-size: 22px; }
+    h3 { margin-bottom: 8px; font-size: 16px; }
+    .hero p { color: var(--muted); max-width: 760px; margin-bottom: 0; }
+    .stamp {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      padding: 12px 14px;
+      min-width: 220px;
+      text-align: right;
+      font-size: 13px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(27, 27, 27, .96);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(58, 58, 58, .6);
+    }
+    .tab {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      min-height: 38px;
+      padding: 0 14px;
+    }
+    .tab[aria-selected="true"] {
+      border-color: var(--blue);
+      color: var(--text);
+      background: var(--panel-2);
+    }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px;
+      min-width: 0;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 28px;
+      line-height: 1;
+    }
+    .metric small {
+      display: block;
+      color: var(--soft);
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .ok { color: var(--green); }
+    .warn { color: var(--yellow); }
+    .danger { color: var(--red); }
+    .info { color: var(--blue); }
+    .purple { color: var(--purple); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .badge {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: rgba(110, 231, 168, .35); background: rgba(110, 231, 168, .1); }
+    .badge.warn { border-color: rgba(246, 211, 101, .35); background: rgba(246, 211, 101, .1); }
+    .badge.danger { border-color: rgba(248, 113, 113, .35); background: rgba(248, 113, 113, .1); }
+    .bar {
+      width: 100%;
+      height: 9px;
+      background: #171717;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      width: var(--w);
+    }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 14px;
+    }
+    .phase b { display: block; margin-bottom: 6px; }
+    .phase p { color: var(--muted); margin-bottom: 10px; font-size: 13px; }
+    .phase.done { border-color: rgba(110, 231, 168, .35); }
+    .phase.source { border-color: rgba(96, 165, 250, .35); }
+    .phase.partial { border-color: rgba(246, 211, 101, .35); }
+    .phase.blocked { border-color: rgba(248, 113, 113, .4); }
+    .phase.pending { opacity: .8; }
+    .note-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .note-list li { margin: 7px 0; }
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    footer {
+      color: var(--soft);
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 16px;
+      font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      header.hero, .split { grid-template-columns: 1fr; }
+      .stamp { text-align: left; }
+      .grid.cols-4, .grid.cols-3, .grid.cols-2, .roadmap { grid-template-columns: 1fr; }
+      .tabs { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="kicker">BetOnLiveStream - Inspector</div>
+        <h1>Dashboard #5</h1>
+        <p>Ispezione post sessioni stream: Realtime CV2 e sorgente YouTube room-specific sono ora source-ready. PAT GitHub revocato dal proprietario; i blocchi principali restano Git locale e apply Supabase remoto.</p>
+      </div>
+      <div class="stamp">
+        <strong>2026-05-23 10:10</strong><br />
+        Europe/Rome<br />
+        Test 57/57 - Build OK - Lint OK
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Pannelli dashboard">
+      <button class="tab" type="button" aria-selected="true" data-tab="stato">Stato</button>
+      <button class="tab" type="button" aria-selected="false" data-tab="roadmap">Roadmap</button>
+      <button class="tab" type="button" aria-selected="false" data-tab="token">Token</button>
+      <button class="tab" type="button" aria-selected="false" data-tab="worklog">Work Log</button>
+    </nav>
+
+    <section class="panel is-active" id="stato">
+      <div class="grid cols-4">
+        <article class="card metric"><span>Source locale</span><strong class="ok">82%</strong><small>Stima v1 locale</small></article>
+        <article class="card metric"><span>Con apply remoto</span><strong class="warn">65%</strong><small>Supabase non applicato</small></article>
+        <article class="card metric"><span>Test</span><strong class="ok">57/57</strong><small>17 file test</small></article>
+        <article class="card metric"><span>Build</span><strong class="ok">166</strong><small>moduli trasformati</small></article>
+      </div>
+
+      <div class="split" style="margin-top:14px">
+        <section class="card">
+          <h2>Completamento Moduli</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Modulo</th><th>%</th><th>Stato</th><th>Nota ispettore</th></tr></thead>
+              <tbody>
+                <tr><td>auth</td><td>98%</td><td><span class="badge ok">done</span></td><td>AuthGuard/AdminGuard completi; verifica remota pending.</td></tr>
+                <tr><td>shared</td><td>94%</td><td><span class="badge ok">avanzato</span></td><td>Routing/layout/primitives OK. WAL piu' vicino alla soglia.</td></tr>
+                <tr><td>stream</td><td>88%</td><td><span class="badge ok">source-ready</span></td><td>Realtime CV2 + room YouTube source completati.</td></tr>
+                <tr><td>stats</td><td>75%</td><td><span class="badge warn">in progress</span></td><td>Dati mock; manca `robot_stats` realtime.</td></tr>
+                <tr><td>fascicolo</td><td>85%</td><td><span class="badge ok">source-ready</span></td><td>Dossier pronto; dipende da stats reali.</td></tr>
+                <tr><td>betting</td><td>90%</td><td><span class="badge ok">source-ready</span></td><td>Display-only pronto; dati reali pending.</td></tr>
+                <tr><td>profile</td><td>85%</td><td><span class="badge ok">source-ready</span></td><td>Profilo/saldo UI pronti; DB remoto pending.</td></tr>
+                <tr><td>rooms</td><td>82%</td><td><span class="badge ok">source-ready</span></td><td>Grid + route + stream room source pronti.</td></tr>
+                <tr><td>admin</td><td>65%</td><td><span class="badge warn">partial</span></td><td>Dashboard e publish RPC UI; CRUD completo pending.</td></tr>
+                <tr><td>supabase</td><td>98%</td><td><span class="badge warn">apply pending</span></td><td>Migration 001-007 pronte, apply remoto mancante.</td></tr>
+                <tr><td>cv2-service</td><td>70%</td><td><span class="badge danger">owner-only</span></td><td>Prototipo locale; produzione bloccata per design.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="card">
+          <h2>Rischi Chiave</h2>
+          <ul class="note-list">
+            <li><strong class="ok">RISOLTO:</strong> PAT GitHub esposto in chat precedente: revocato dal proprietario il 2026-05-23.</li>
+            <li><strong class="danger">ALTO:</strong> `git status` fallisce con `fatal: not a git repository`.</li>
+            <li><strong class="warn">ALTO:</strong> migration Supabase 001-007 non applicate sul remoto.</li>
+            <li><strong class="warn">ALTO:</strong> `admin_users` va bootstrappato dopo apply.</li>
+            <li><strong class="warn">MEDIO:</strong> stats realtime e admin CRUD completi restano da fare.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="roadmap">
+      <div class="roadmap">
+        <article class="phase done"><b>0 - Setup</b><p>React+Vite+TypeScript, scaffold e config.</p><span class="badge ok">done</span></article>
+        <article class="phase done"><b>1 - Dashboard React</b><p>Stream player, stats tab, fascicolo tab.</p><span class="badge ok">done</span></article>
+        <article class="phase done"><b>2 - Auth</b><p>Login/register/session/AuthGuard/AdminGuard.</p><span class="badge ok">done</span></article>
+        <article class="phase source"><b>3 - Supabase</b><p>Schema, RLS, realtime, rooms, admin RPC.</p><span class="badge warn">source/apply pending</span></article>
+        <article class="phase done"><b>4 - Shared</b><p>Theme, primitives, layout, router.</p><span class="badge ok">done</span></article>
+        <article class="phase source"><b>5a - Rooms</b><p>Rooms grid, route, stream room-specific.</p><span class="badge ok">source-ready</span></article>
+        <article class="phase source"><b>5b - Betting v1</b><p>Display-only, market options, guest overlay.</p><span class="badge ok">source-ready</span></article>
+        <article class="phase source"><b>6 - Profile</b><p>BottomNav, ProfilePanel, CoinBalance.</p><span class="badge ok">source-ready</span></article>
+        <article class="phase partial"><b>7a - Admin</b><p>Dashboard parziale, publish RPC UI.</p><span class="badge warn">partial</span></article>
+        <article class="phase blocked"><b>7b - CV2 production</b><p>Owner-only; prototipo locale presente.</p><span class="badge danger">blocked</span></article>
+        <article class="phase pending"><b>8 - Betting v2</b><p>Piazzamento, pool realtime, risoluzione.</p><span class="badge warn">pending</span></article>
+        <article class="phase pending"><b>9 - Deploy</b><p>Vercel, Sentry, GDPR finale.</p><span class="badge warn">pending</span></article>
+        <article class="phase pending"><b>10 - QA</b><p>Cross-browser, mobile, release v1.</p><span class="badge warn">pending</span></article>
+      </div>
+    </section>
+
+    <section class="panel" id="token">
+      <div class="grid cols-3">
+        <article class="card metric"><span>Totale stimato</span><strong class="purple">~290k</strong><small>Stima operativa da WAL, non billing reale</small></article>
+        <article class="card metric"><span>Sessione piu' costosa</span><strong class="warn">shared</strong><small>Phase 4 ~30k token</small></article>
+        <article class="card metric"><span>Nuova ispezione</span><strong class="info">~18k</strong><small>Budget stimato Inspector #5</small></article>
+      </div>
+      <section class="card" style="margin-top:14px">
+        <h2>Consumo stimato per area</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Token stimati</th><th>Barra</th><th>Nota</th></tr></thead>
+            <tbody>
+              <tr><td>shared</td><td>~76k</td><td><div class="bar"><i style="--w:100%"></i></div></td><td>Scaffold, foundation, router, integrazioni.</td></tr>
+              <tr><td>supabase</td><td>~39.5k</td><td><div class="bar"><i style="--w:52%"></i></div></td><td>Schema, RLS, rooms/admin/betting, RPC.</td></tr>
+              <tr><td>auth</td><td>~29k</td><td><div class="bar"><i style="--w:38%"></i></div></td><td>Auth completa e AdminGuard.</td></tr>
+              <tr><td>stream</td><td>~23.5k</td><td><div class="bar"><i style="--w:31%"></i></div></td><td>Canvas, Realtime, room-specific source.</td></tr>
+              <tr><td>admin</td><td>~23.8k</td><td><div class="bar"><i style="--w:31%"></i></div></td><td>Dashboard admin e publish RPC UI.</td></tr>
+              <tr><td>cv2-service</td><td>~17.8k</td><td><div class="bar"><i style="--w:23%"></i></div></td><td>Prototipo locale e governance ROI.</td></tr>
+              <tr><td>profile</td><td>~15k</td><td><div class="bar"><i style="--w:20%"></i></div></td><td>Profilo, saldo, tema, nav.</td></tr>
+              <tr><td>betting</td><td>~13k</td><td><div class="bar"><i style="--w:17%"></i></div></td><td>Display-only e contratto owner.</td></tr>
+              <tr><td>rooms</td><td>~10.5k</td><td><div class="bar"><i style="--w:14%"></i></div></td><td>Grid rooms e card.</td></tr>
+              <tr><td>inspector/architect/root</td><td>~45k+</td><td><div class="bar"><i style="--w:59%"></i></div></td><td>Dashboard, governance, status, domande.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" id="worklog">
+      <div class="grid cols-4">
+        <article class="card metric"><span>Soglia compaction</span><strong>400</strong><small>Da HR.md</small></article>
+        <article class="card metric"><span>Sopra soglia</span><strong class="ok">0</strong><small>Nessuna compaction richiesta</small></article>
+        <article class="card metric"><span>Piu' vicino</span><strong class="warn">shared</strong><small>326 righe</small></article>
+        <article class="card metric"><span>Open questions</span><strong class="ok">0</strong><small>Nessuna pendente</small></article>
+      </div>
+      <section class="card" style="margin-top:14px">
+        <h2>Righe WORK_LOG</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modulo</th><th>Righe</th><th>Uso soglia</th><th>Stato WAL</th></tr></thead>
+            <tbody>
+              <tr><td>shared</td><td>326</td><td><div class="bar"><i style="--w:82%"></i></div></td><td><span class="badge warn">osservare</span></td></tr>
+              <tr><td>root</td><td>251</td><td><div class="bar"><i style="--w:63%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>supabase</td><td>249</td><td><div class="bar"><i style="--w:62%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>admin</td><td>182</td><td><div class="bar"><i style="--w:46%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>auth</td><td>163</td><td><div class="bar"><i style="--w:41%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>stream</td><td>131</td><td><div class="bar"><i style="--w:33%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>rooms</td><td>88</td><td><div class="bar"><i style="--w:22%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>betting</td><td>45</td><td><div class="bar"><i style="--w:11%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>cv2-service</td><td>45</td><td><div class="bar"><i style="--w:11%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>stats</td><td>33</td><td><div class="bar"><i style="--w:8%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>fascicolo</td><td>33</td><td><div class="bar"><i style="--w:8%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+              <tr><td>profile</td><td>33</td><td><div class="bar"><i style="--w:8%"></i></div></td><td><span class="badge ok">ok</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      Dashboard statica generata dall'Ispettore #5. Copia remota preparata sul branch gh-pages; GitHub Pages va abilitato dalle impostazioni della repo.
+    </footer>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')];
+    const panels = [...document.querySelectorAll('.panel')];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        panels.forEach((panel) => panel.classList.toggle('is-active', panel.id === target));
+      });
+    });
+  </script>
+</body>
+</html>
