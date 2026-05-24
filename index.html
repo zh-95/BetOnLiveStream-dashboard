@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BetOnLiveStream — Dashboard Ispettore #9</title>
+  <title>BetOnLiveStream — Dashboard Ispettore #10</title>
   <style>
     :root {
       --bg:#1b1b1b; --panel:#242424; --panel-2:#2d2d2d; --line:#3a3a3a;
@@ -32,13 +32,13 @@
     .nav{display:grid;gap:3px}
     .nav a{border-radius:6px;color:var(--muted);display:block;font-size:13px;padding:7px 10px}
     .nav a:hover{background:#202020;color:var(--text)}
-    .nav a.highlight{color:var(--purple) !important;font-weight:700}
     .nav a.go{color:var(--green) !important;font-weight:700}
+    .nav a.highlight{color:var(--purple) !important;font-weight:700}
     .side-note{border-top:1px solid var(--line);color:var(--soft);font-size:11px;margin-top:20px;padding-top:14px}
     main{max-width:1200px;padding:30px 42px 60px;width:100%}
 
     .top{align-items:flex-start;display:flex;gap:20px;justify-content:space-between;margin-bottom:24px}
-    .eyebrow{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.09em;margin:0 0 8px;text-transform:uppercase}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.09em;margin:0 0 8px;text-transform:uppercase}
     h2{font-size:26px;line-height:1.15;margin:0 0 8px}
     h3{font-size:15px;margin:0}
     .subtitle{color:var(--muted);margin:0;max-width:760px}
@@ -59,7 +59,7 @@
     section{margin:0 0 22px}
     .panel{overflow:hidden}
     .panel-head{align-items:center;background:#1e1e1e;border-bottom:1px solid var(--line);
-      display:flex;justify-content:space-between;padding:14px 18px}
+      display:flex;justify-content:space-between;padding:14px 18px;flex-wrap:wrap;gap:8px}
     .panel-head span{color:var(--soft);font-size:12px}
     .panel-body{padding:18px}
     .panel-body.no-pad{padding:0}
@@ -67,7 +67,9 @@
     .hero-callout{background:#0c1f17;border:2px solid var(--green);border-radius:8px;
       margin:0 0 22px;padding:20px 22px}
     .hero-callout h3{color:var(--green);font-size:17px;margin:0 0 12px}
-    .hero-callout p{color:#bce8d4;font-size:13px;margin:0 0 10px}
+    .hero-callout p{color:#bce8d4;font-size:13px;margin:0 0 8px}
+    .hero-callout ul{color:#bce8d4;font-size:13px;margin:8px 0 0 18px;padding:0}
+    .hero-callout li{margin-bottom:4px}
 
     table{border-collapse:collapse;width:100%}
     th,td{border-bottom:1px solid var(--line);font-size:13px;padding:9px 10px;
@@ -89,7 +91,6 @@
     .progress .bar.warn{background:var(--yellow)}
     .progress .bar.purple{background:var(--purple)}
 
-    /* parallel-levels diagram */
     .levels{display:grid;gap:16px}
     .level{background:#1c1c1c;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
     .level-head{align-items:center;border-bottom:1px solid var(--line);display:flex;
@@ -98,16 +99,18 @@
     .parallel-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
     .worker-card{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
     .worker-card.done{border-color:rgba(110,231,168,.4);background:#15221a}
-    .worker-card.in-progress{border-color:rgba(246,211,101,.4);background:#211f10}
     .worker-card.ready{border-color:rgba(96,165,250,.4);background:#15202f}
     .worker-card.blocked{border-color:rgba(248,113,113,.3);background:#1f0f0f}
     .worker-card h5{font-size:12px;letter-spacing:.05em;margin:0 0 8px;text-transform:uppercase}
     .worker-card.done h5{color:var(--green)}
-    .worker-card.in-progress h5{color:var(--yellow)}
     .worker-card.ready h5{color:var(--blue)}
     .worker-card.blocked h5{color:var(--red)}
     .worker-card p{color:var(--muted);font-size:12px;margin:0 0 8px}
-    .seq-arrow{color:var(--purple);font-size:20px;font-weight:700;text-align:center;margin:4px 0}
+
+    /* delta highlights */
+    .delta{display:inline-block;background:rgba(110,231,168,.15);border:1px solid rgba(110,231,168,.4);
+      border-radius:4px;color:var(--green);font-size:10px;font-weight:700;padding:1px 6px;margin-left:6px}
+    .delta.warn{background:rgba(246,211,101,.15);border-color:rgba(246,211,101,.4);color:var(--yellow)}
 
     footer.dash-foot{border-top:1px solid var(--line);color:var(--soft);
       font-size:11px;margin-top:30px;padding-top:14px;text-align:center}
@@ -118,318 +121,137 @@
   <aside class="side">
     <div class="brand">
       <h1>BetOnLiveStream</h1>
-      <p>Dashboard Ispettore #9</p>
+      <p>Dashboard Ispettore #10</p>
     </div>
     <nav class="nav" aria-label="Sezioni">
-      <a href="#stato">📊 Stato</a>
-      <a href="#parallele" class="go">🟢 Fasi parallele ORA</a>
-      <a href="#roadmap-prompt" class="highlight">🗺 Roadmap prompt Worker</a>
-      <a href="#moduli">🧱 Stato moduli</a>
-      <a href="#phase7c">🚀 Phase 7c progress</a>
+      <a href="#stato" class="go">🟢 Stato</a>
+      <a href="#phase7c">🚀 Phase 7c — DONE</a>
+      <a href="#moduli">🧱 Moduli</a>
       <a href="#openq">❓ Open Questions</a>
-      <a href="#roadmap">📍 Roadmap fasi</a>
       <a href="#rischi">⚠️ Rischi</a>
       <a href="#worklog">📋 Work Log</a>
-      <a href="#priorita">🎯 Priorità owner</a>
+      <a href="#priorita" class="highlight">🎯 Priorità owner</a>
+      <a href="#prompt-next">📋 Prompt prossimi Worker</a>
     </nav>
-    <p class="side-note">Ispezione #9 · 2026-05-23 22:00<br>Build ✅ · 222/222 test ✅<br>Phase 7c shell live (mock)</p>
+    <p class="side-note">Ispezione #10 · 2026-05-24 14:15<br>Build ✅ · 258/258 test ✅<br>Phase 7c runtime DONE</p>
   </aside>
 
   <main>
     <header class="top">
       <div>
-        <p class="eyebrow">Governance / Inspector · Ispezione #9</p>
-        <h2>🚀 Phase 7c shell live (mock). Schema 008+009 scritti. Tutto verde.</h2>
-        <p class="subtitle">L'altro agente ha chiuso il BLOCCANTE schema Supabase (008+009). La shell della live room ora carica tab dinamiche da `useRoomTabs` (mock). Widget renderer scheletri pronti per il cablaggio runtime. Le fasi parallele disponibili ORA per altri Worker sono dettagliate nella sezione dedicata.</p>
+        <p class="eyebrow">Governance / Inspector · Ispezione #10</p>
+        <h2>🟢 Phase 7c runtime complete. 96% v1 source-ready.</h2>
+        <p class="subtitle">Tutti i Worker L2/L3 hanno chiuso: Footer site-wide, stats/fascicolo widget renderer runtime, rooms badge swap reale (fetch su view 010 con fallback mock automatico), admin builder Phase 7c. 10 migrations Supabase scritte. Manca solo apply remoto + Phase 8 (betting v2).</p>
       </div>
-      <div class="pill-go">🟢 Sblocco a cascata</div>
+      <div class="pill-go">🟢 PHASE 7C DONE</div>
     </header>
 
     <!-- KPI -->
     <div class="grid kpis">
       <article class="card">
         <div class="label">Build / Lint / Test</div>
-        <div class="value ok">✅ 222/222</div>
-        <div class="hint">36 file test · 172 moduli · 489 kB JS</div>
+        <div class="value ok">✅ 258/258 <span class="delta">+36</span></div>
+        <div class="hint">39 file test · ~2.6s build · lint zero warning</div>
       </article>
       <article class="card">
-        <div class="label">Phase 7c</div>
-        <div class="value purple">🚀 shell live</div>
-        <div class="hint">Schema 008+009 done · DashboardPage dinamica · 3 widget scheletri</div>
+        <div class="label">Phase 7c runtime</div>
+        <div class="value ok">🟢 DONE</div>
+        <div class="hint">L2c + L3a + L3b + L3c + L2a tutti chiusi</div>
       </article>
       <article class="card">
         <div class="label">Completamento</div>
-        <div class="value warn">~92%</div>
-        <div class="hint">Source v1. ~75% con apply remoto.</div>
+        <div class="value ok">~96%</div>
+        <div class="hint">Source v1. ~80% con apply remoto. <span class="delta">+4%</span></div>
       </article>
       <article class="card">
         <div class="label">Open questions</div>
-        <div class="value info">5 root</div>
-        <div class="hint">Tutte DECISIONI owner-driven (BLOCCANTE risolto)</div>
+        <div class="value info">3 design</div>
+        <div class="hint">Tutti connettori data source (robot_stats prio 1)</div>
       </article>
     </div>
 
     <!-- HERO -->
     <section id="stato">
       <div class="hero-callout">
-        <h3>🟢 Cosa è cambiato dalla #8</h3>
-        <p>1) Worker `supabase` ha scritto <code>008_configurable_dashboards.sql</code> + <code>009_admin_operational_rpcs.sql</code> → <strong>BLOCCANTE root RISOLTO su file</strong> (apply remoto resta owner).</p>
-        <p>2) Shell live room dinamica: <code>shared/components/DashboardPage.tsx</code> + <code>useRoomTabs</code> mock + dispatcher per tab.slug + placeholder Phase 7c.</p>
-        <p>3) 3 widget renderer scheletri mock-driven: <code>KpiCardWidget</code> (4 render modes), <code>TableWidget</code> (tipologia 1), <code>DetailsCardWidget</code> (full/half).</p>
-        <p>4) Badge <strong>"Dashboard pronta"</strong> sulla <code>RoomCard</code> per le room con dashboard configurata (mock).</p>
-        <p>5) Admin builder Phase 7c in lavorazione dall'altro agente (12 file M in admin/).</p>
+        <h3>🟢 Cosa è successo dal #9 al #10 (gap enorme)</h3>
+        <p><strong>I 5 Worker Phase 7c che la roadmap dichiarava "ready" sono stati tutti completati</strong> in pochi turni — io + l'altro agente in parallelo, zero collisione. Concretamente:</p>
+        <ul>
+          <li><strong>L2c shared Footer.tsx</strong> — primitive + test + AppLayout slot + wire in AppRouter (/login e /register esclusi)</li>
+          <li><strong>L3a stats runtime</strong> — <code>useStatsWidgets</code> + cablaggio in <code>StatsTab</code> (cutover automatico per tab)</li>
+          <li><strong>L3b fascicolo runtime</strong> — <code>useDetailsWidgets</code> + cablaggio in <code>FascicoloTab</code></li>
+          <li><strong>L3c rooms badge swap reale</strong> — <code>useRoomDashboardStatus</code> ora fetcha la view <code>rooms_with_dashboard_status</code> con <strong>fallback automatico al mock</strong> se schema 010 non è applicato (transizione zero-impatto)</li>
+          <li><strong>L2a admin builder Phase 7c</strong> — <code>AdminDashboardBuilderPanel</code> + RPC admin chiamate dal builder (test "calls Phase 7c admin RPCs")</li>
+          <li><strong>supabase migration 010</strong> — view <code>rooms_with_dashboard_status</code> per il badge</li>
+        </ul>
+        <p>Test: <strong>222 → 258</strong> (+36, zero regressioni). Lint: zero warning. Build: OK.</p>
       </div>
     </section>
 
-    <!-- FASI PARALLELE DISPONIBILI ORA -->
-    <section id="parallele">
-      <h3 style="font-size:18px;margin-bottom:14px">🟢 Fasi disponibili IN PARALLELO ORA</h3>
-      <p style="color:var(--muted);font-size:13px;margin-bottom:18px">Stato post-shell Phase 7c. Worker che <strong>possono partire subito</strong> in parallelo (boundary di modulo separati, zero collisione). I prompt completi sono nella sezione "Roadmap prompt Worker" sotto.</p>
-
-      <div class="levels">
-
-        <!-- L0 owner blocking -->
-        <div class="level">
-          <div class="level-head">
-            <h4>🔴 L0 — Owner blocking (sequenziale)</h4>
-            <span class="badge danger">FA TUTTO IL RESTO</span>
-          </div>
-          <p style="color:var(--muted);font-size:12px;margin:0 0 10px">Queste 3 azioni owner sbloccano la maggior parte dei worker successivi:</p>
-          <ul style="color:var(--muted);font-size:13px;line-height:1.7;margin:0;padding-left:20px">
-            <li><strong>Rispondere alle 5 DECISIONI</strong> in root <code>OPEN_QUESTIONS.md</code> (data sources, migrazione, footer, tabelle 2/3, Scommetti).</li>
-            <li><strong>Commit massivo</strong>: <code>git add -A &amp;&amp; git commit -m "feat: phase 7c shell + widget skeletons + admin builder progress"</code> (~110 file).</li>
-            <li><strong>Apply Supabase 001-009 remoto + bootstrap <code>admin_users</code></strong> per la propria utenza.</li>
-          </ul>
-        </div>
-
-        <div class="seq-arrow">↓ una volta sbloccato L0 ↓</div>
-
-        <!-- L parallele ORA -->
-        <div class="level">
-          <div class="level-head">
-            <h4>🟢 5 Worker in parallelo DISPONIBILI ORA</h4>
-            <span class="badge ok">DOPO COMMIT + APPLY</span>
-          </div>
-          <div class="parallel-grid">
-
-            <div class="worker-card ready">
-              <h5>🔵 shared Footer.tsx (L2c)</h5>
-              <p><strong>Non dipende da apply</strong>. Site-wide footer end-of-scroll con 4 sezioni disclaimer. Prompt completo nel pannello roadmap.</p>
-              <p style="color:var(--soft)">~2h · zero collisione</p>
-            </div>
-
-            <div class="worker-card in-progress">
-              <h5>🟡 admin builder UI (L2a)</h5>
-              <p>Altro agente già al lavoro (12 file M). Dashboard builder per-room: CRUD tab/widget/data sources. NON spedire un secondo agente qui.</p>
-              <p style="color:var(--soft)">in corso</p>
-            </div>
-
-            <div class="worker-card ready">
-              <h5>🔵 stats renderer runtime (L3a)</h5>
-              <p>Scheletri <code>KpiCardWidget</code> + <code>TableWidget</code> già pronti. Implementare fetch reale <code>useDashboardWidgets(tabId)</code> + integrazione in <code>StatsTab</code>. Dipende da apply.</p>
-              <p style="color:var(--soft)">~3-4h · richiede decisione migrazione owner</p>
-            </div>
-
-            <div class="worker-card ready">
-              <h5>🔵 fascicolo renderer runtime (L3b)</h5>
-              <p>Scheletro <code>DetailsCardWidget</code> già pronto. Implementare griglia full/half + cablaggio in <code>FascicoloTab</code>. Dipende da apply.</p>
-              <p style="color:var(--soft)">~2-3h · stessa decisione owner di stats</p>
-            </div>
-
-            <div class="worker-card ready">
-              <h5>🔵 rooms badge swap reale (L3c)</h5>
-              <p>Hook <code>useRoomDashboardStatus</code> oggi mock. Sostituire con fetch su view <code>rooms_with_dashboard_status</code> (richiede al supabase Worker di crearla nella 010). Firma stabile, swap chirurgico.</p>
-              <p style="color:var(--soft)">~1-2h dopo view supabase</p>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="seq-arrow">↓ Phase 8 dopo che 7a admin + apply sono stabili ↓</div>
-
-        <div class="level">
-          <div class="level-head">
-            <h4>🟠 L4 — Phase 8 betting v2 (dopo L2a admin + apply)</h4>
-            <span class="badge warn">DOPO ADMIN COMPLETO</span>
-          </div>
-          <div class="parallel-grid">
-            <div class="worker-card blocked">
-              <h5>🟠 betting placement scommesse</h5>
-              <p>RPC <code>place_bet(market_id, option_id, amount)</code> atomic, pool quotes realtime, resolution manual/automatic, fee per-market. Bloccato finché L2a admin + apply 001-007 non sono stabili.</p>
-              <p style="color:var(--soft)">~6-8h · solo dopo prerequisiti</p>
-            </div>
-          </div>
-        </div>
-
+    <!-- PHASE 7c PROGRESS -->
+    <section id="phase7c" class="panel">
+      <div class="panel-head"><h3>Phase 7c — Livelli (TUTTI VERDI)</h3><span>runtime cablato · apply remoto resta owner</span></div>
+      <div class="panel-body no-pad">
+        <table>
+          <thead><tr><th>Livello</th><th>Worker</th><th>Stato</th><th>Deliverable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L0</strong> · owner blocking</td><td>owner</td><td><span class="badge warn">⏳ in attesa</span></td><td>commit + apply Supabase 001-010 + bootstrap admin_users</td></tr>
+            <tr><td><strong>L1a</strong> · supabase 008+009</td><td>altro agente</td><td><span class="badge ok">✅ done</span></td><td>schema tabelle Phase 7c + RPC admin + audit</td></tr>
+            <tr><td><strong>L1b</strong> · shared widget.types.ts</td><td>io</td><td><span class="badge ok">✅ done</span></td><td>lingua franca tipologica frontend</td></tr>
+            <tr><td><strong>L2a</strong> · admin builder Phase 7c</td><td>altro agente</td><td><span class="badge ok">✅ done <span class="delta">NEW</span></span></td><td>AdminDashboardBuilderPanel + RPC calls</td></tr>
+            <tr><td><strong>L2b</strong> · shared DashboardPage</td><td>io</td><td><span class="badge ok">✅ done</span></td><td>dispatcher per tab.slug + placeholder</td></tr>
+            <tr><td><strong>L2c</strong> · shared Footer.tsx</td><td>io + altro agente</td><td><span class="badge ok">✅ done <span class="delta">NEW</span></span></td><td>primitive 4 sezioni + AppLayout slot + AppRouter wire</td></tr>
+            <tr><td><strong>L3a</strong> · stats renderer runtime</td><td>altro agente</td><td><span class="badge ok">✅ done <span class="delta">NEW</span></span></td><td>useStatsWidgets + KpiCardWidget/TableWidget cablati</td></tr>
+            <tr><td><strong>L3b</strong> · fascicolo renderer runtime</td><td>altro agente</td><td><span class="badge ok">✅ done <span class="delta">NEW</span></span></td><td>useDetailsWidgets + DetailsCardWidget cablato</td></tr>
+            <tr><td><strong>L3c</strong> · rooms badge swap reale</td><td>altro agente</td><td><span class="badge ok">✅ done <span class="delta">NEW</span></span></td><td>view 010 + useRoomDashboardStatus fetch + fallback mock automatico</td></tr>
+            <tr><td><strong>L4</strong> · Phase 8 betting v2</td><td>nessuno</td><td><span class="badge info">🔵 SBLOCCATA</span></td><td>placement scommesse + pool quotes realtime</td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-
-    <!-- ROADMAP PROMPT WORKER (mantenuta ma compatta) -->
-    <section id="roadmap-prompt">
-      <h3 style="font-size:18px;margin-bottom:14px">🗺 Roadmap prompt Worker — versione completa</h3>
-      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Riferimento ai prompt copia-incolla per ogni Worker. Espandi per copiare.</p>
-
-      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0">
-        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt L2c — shared Footer.tsx</summary>
-        <div style="padding:0 14px 14px">
-<pre>Sei Worker del modulo `shared`. Leggi `src/shared/CLAUDE.md` (nuova regola 5 "Footer primitive end-of-scroll site-wide") e `src/shared/WORK_LOG.md` ultima entry.
-
-Obiettivo: creare la primitive `Footer.tsx` site-wide.
-
-1) `src/shared/components/Footer.tsx` — end-of-scroll (NON fixed), 4 sezioni: (a) demo scope disclaimer "Dati a scopo dimostrativo, monete senza valore reale, nessuna scommessa con denaro reale", (b) Privacy &amp; cookie con link + richiamo CookieBanner, (c) crediti/contatti (autore, contatto), (d) termini d'uso. Solo contenuto statico, no fetch, no business logic.
-2) `src/shared/components/Footer.test.tsx` — smoke test 4 sezioni + role contentinfo.
-3) Aggiorna `AppLayout.tsx` aggiungendo prop slot `footer?: ReactNode` come `bottomNav` slot.
-4) `AppRouter.tsx`: passa `&lt;Footer /&gt;` all'AppLayout.
-5) `global.css`: assicurati che footer non sia coperto da bottom nav (padding-bottom esistente già lo protegge — verifica).
-
-Vincoli:
-- Solo dentro `src/shared/`.
-- Nessun colore hardcoded — solo CSS vars.
-- Scrivi Plan in `WORK_LOG.md` PRIMA del codice, Consuntivo dopo.
-- Verifica `npm run build`, `npm run lint`, `npm run test -- --run` verdi.</pre>
-        </div>
-      </details>
-
-      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
-        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt L3a — stats renderer runtime cablaggio</summary>
-        <div style="padding:0 14px 14px">
-<pre>Sei Worker del modulo `stats`. Leggi `src/features/stats/CLAUDE.md` (regola 5 "Phase 7c — widget renderer"), `src/features/stats/WORK_LOG.md` ultima entry, root `OPEN_QUESTIONS.md` decisione migrazione (verifica risposta owner: feature flag / cutover / coexistenza), e i tipi in `src/shared/lib/widget.types`.
-
-Prerequisito verificato: schema `008_configurable_dashboards.sql` applicato remoto + i Row types `RoomWidgetRow`/`WidgetDataSourceRow` sono in `src/shared/lib/supabase.types.ts`. Bootstrap `admin_users` fatto.
-
-Obiettivo: cablare a runtime i widget renderer già scheletro creati (`KpiCardWidget.tsx`, `TableWidget.tsx`).
-
-1) Crea `useDashboardWidgets.ts` — fetch read-only di `room_widgets` per `tab_id` filtrato per `kind in ('kpi_card','table')`. NO mutate.
-2) In `StatsTab.tsx`: quando `tabId` è fornito, fetcha widget e renderizza. Layout `kpi_card`: scroll orizzontale row + uniform width. `table` sotto.
-3) Implementa risoluzione binding `data_source` per kind `timer` (subtype `elapsed`/`remaining_until`). Hook `useDataSourceValue(data_source_id)` che ritorna stringa formattata aggiornata via `setInterval`.
-4) Cutover/migrazione secondo decisione owner: se feature flag → leggi `rooms.is_widget_dashboard`; se cutover automatico → se ≥1 widget configurato mostra widget, altrimenti vista legacy. Documenta in CLAUDE.md regola 5 quale strategia hai implementato.
-5) Test: `useDashboardWidgets.test.ts` + estensione `StatsTab.test.tsx` per scenario widget vs legacy.
-
-Vincoli:
-- Solo dentro `src/features/stats/`.
-- Tipi widget DA `@/shared/lib/widget.types`.
-- Read-only su widget. CRUD vive in `admin`.
-- Vista legacy intatta finché cutover non scatta.
-- Scrivi Plan in `WORK_LOG.md` PRIMA del codice, Consuntivo dopo.
-- Verifica build/lint/test verdi.</pre>
-        </div>
-      </details>
-
-      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
-        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt L3b — fascicolo renderer runtime cablaggio</summary>
-        <div style="padding:0 14px 14px">
-<pre>Sei Worker del modulo `fascicolo`. Leggi `src/features/fascicolo/CLAUDE.md` (regola 5 "Phase 7c — label Dettagli + griglia details_card"), `src/features/fascicolo/WORK_LOG.md` ultima entry, root `OPEN_QUESTIONS.md` decisione migrazione (stesso owner decision di stats), e i tipi in `src/shared/lib/widget.types`.
-
-Prerequisito verificato: schema 008 applicato remoto + Row types in `supabase.types.ts`. Coordinati con Worker stats se `useDashboardWidgets.ts` deve essere promosso a `shared/hooks/` (OPEN_QUESTION) per essere condiviso.
-
-Obiettivo: cablare a runtime il widget renderer già scheletro creato (`DetailsCardWidget.tsx`).
-
-1) In `FascicoloTab.tsx`: quando `tabId` è fornito, fetcha `room_widgets` di kind `details_card`. Layout: `display: grid; grid-template-columns: repeat(2, 1fr)` + selettore `[data-size="full"] { grid-column: span 2 }`.
-2) Cambia la label UI mostrata in AppRouter da "Fascicolo Robot" a "Dettagli" (path cartella INVARIATA — solo label).
-3) Cutover/migrazione secondo decisione owner (stessa di stats).
-4) Test: estensione `FascicoloTab.test.tsx` per scenario widget vs legacy.
-
-Vincoli:
-- Solo dentro `src/features/fascicolo/` (+ eventuale label change in `AppRouter.tsx`, autorizzato).
-- Tipi widget DA `@/shared/lib/widget.types`.
-- Read-only su widget.
-- Vista legacy (pill + RobotCard) intatta.
-- Scrivi Plan PRIMA del codice, Consuntivo dopo.
-- Verifica build/lint/test verdi.</pre>
-        </div>
-      </details>
-
-      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
-        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt L3c — rooms swap useRoomDashboardStatus reale</summary>
-        <div style="padding:0 14px 14px">
-<pre>Sei Worker del modulo `rooms`. Leggi `src/features/rooms/CLAUDE.md` (regola 7 "Carrier contract" + sezione "Implementazione attuale") e `src/features/rooms/WORK_LOG.md` ultima entry.
-
-Prerequisito verificato: schema 008 applicato remoto. Una view derivata <code>rooms_with_dashboard_status(room_id, tab_count, widget_count, is_configured)</code> esiste in DB (richiesta al Worker `supabase` di creare migration 010 con questa view, se non già fatto).
-
-Obiettivo: sostituire l'implementazione mock di `useRoomDashboardStatus` con un fetch reale, senza toccare i consumer (`RoomCard`).
-
-1) `useRoomDashboardStatus.ts`: rimuovi la logica `mockDashboardStatus`. Implementa fetch read-only su `rooms_with_dashboard_status` filtrato per `roomId`. Mantieni firma `{ isConfigured, tabCount, widgetCount, isLoading, error }`.
-2) Aggiorna `useRoomDashboardStatus.test.ts`: rimuovi i test del mock (o adattali a mockare supabase client). Aggiungi test per `isLoading=true` durante fetch + error mapping.
-3) (Performance) Valuta promozione del fetch a livello `useRooms` con LEFT JOIN per evitare pattern n+1. OPEN_QUESTION se non chiaro.
-4) Aggiorna `CLAUDE.md` regola 7 sezione "Implementazione attuale" → "Implementazione corrente: fetch reale su view rooms_with_dashboard_status".
-
-Vincoli:
-- Solo dentro `src/features/rooms/`.
-- Boundary invariato (no import `admin`, `stats`, ecc.).
-- Read-only.
-- Scrivi Plan PRIMA del codice, Consuntivo dopo.
-- Verifica build/lint/test verdi.</pre>
-        </div>
-      </details>
-
-      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
-        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt L4 — Phase 8 betting v2 (dopo admin completo + apply)</summary>
-        <div style="padding:0 14px 14px">
-<pre>Sei Worker del modulo `betting`. Leggi `src/features/betting/CLAUDE.md`, `src/features/betting/WORK_LOG.md` ultima entry, root `CLAUDE.md` Roadmap Phase 8 + "Betting Market Decisions".
-
-Prerequisito: Phase 7a admin completo (markets CRUD) + apply Supabase 001-009 + bootstrap admin_users. Conferma che `user_bets` schema sia presente.
-
-Obiettivo: trasformare la BettingTab da display-only (Phase 5b) a funzionale (Phase 8):
-1) RPC server-side `place_bet(market_id, option_id, amount)` (coordina con Worker supabase per migration 011). Atomic: deduce coins + crea user_bet + verifica market open. Mai service_role nel browser.
-2) `MarketCard.tsx`: pulsanti "Disponibile in v2" diventano funzionali con input coin amount.
-3) Realtime: subscription a `betting_markets`/`betting_options`/`user_bets` per quote pool dinamiche.
-4) Risoluzione: per market `manual` non fare nulla (admin lo risolve). Per `automatic`: trigger Supabase / Edge Function che legge `robot_stats` allo `closes_at` e chiama RPC `resolve_market`.
-5) Fee per-market: applicare `fee_percent` al payout pool prima della distribuzione.
-6) Test: estensione `BettingTab.test.tsx` + nuovi test su placement + payout.
-
-Vincoli:
-- Frontend solo dentro `src/features/betting/`. Lato SQL: cross-module `supabase/` autorizzato (coordina o spedisci Worker supabase affiancato).
-- Mai service_role frontend.
-- Fee, close, resolution sono PER-MARKET (non globale).
-- Scrivi Plan PRIMA del codice, Consuntivo dopo.
-- Verifica build/lint/test verdi.</pre>
-        </div>
-      </details>
     </section>
 
     <!-- MODULI -->
     <section id="moduli" class="panel">
-      <div class="panel-head"><h3>Stato Moduli</h3><span>Ispezione #9 · 2026-05-23 22:00</span></div>
+      <div class="panel-head"><h3>Stato Moduli</h3><span>Ispezione #10 · 2026-05-24 14:15</span></div>
       <div class="panel-body no-pad">
         <table>
-          <thead><tr><th>Modulo</th><th>%</th><th>Barra</th><th>Stato</th><th>WL</th><th>Note Phase 7c</th></tr></thead>
+          <thead><tr><th>Modulo</th><th>%</th><th>Barra</th><th>Stato</th><th>WL</th><th>Note delta vs #9</th></tr></thead>
           <tbody>
             <tr><td><code>auth</code></td><td class="ok">98%</td>
               <td><div class="progress"><div class="bar" style="width:98%"></div></div></td>
-              <td><span class="badge ok">source-ready</span></td><td>273</td><td>Nessun impatto Phase 7c.</td></tr>
-            <tr><td><code>shared</code></td><td class="ok">97%</td>
-              <td><div class="progress"><div class="bar" style="width:97%"></div></div></td>
-              <td><span class="badge purple">+ shell live</span></td><td><span class="warn">452⚠</span></td>
-              <td>DashboardPage + widget.types + useRoomTabs mock. Footer.tsx TBD.</td></tr>
+              <td><span class="badge ok">source-ready</span></td><td>273</td><td>Nessun cambio.</td></tr>
+            <tr><td><code>shared</code></td><td class="ok">100%</td>
+              <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
+              <td><span class="badge ok">+ Footer wire</span></td><td><span class="warn">565⚠</span></td>
+              <td>Footer.tsx + Footer.test + AppRouter wire <span class="delta">NEW</span></td></tr>
             <tr><td><code>stream</code></td><td class="ok">100%</td>
               <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
-              <td><span class="badge ok">done</span></td><td>216</td><td>Tutti Expected.</td></tr>
+              <td><span class="badge ok">done</span></td><td>216</td><td>Nessun cambio.</td></tr>
             <tr><td><code>rooms</code></td><td class="ok">100%</td>
               <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
-              <td><span class="badge purple">+ badge carrier live</span></td><td><span class="warn">517⚠</span></td>
-              <td>useRoomDashboardStatus mock + badge "Dashboard pronta".</td></tr>
-            <tr><td><code>admin</code></td><td class="warn">~85%</td>
-              <td><div class="progress"><div class="bar warn" style="width:85%"></div></div></td>
-              <td><span class="badge warn">in progress Phase 7c</span></td><td><span class="warn">495⚠</span></td>
-              <td>Altro agente attivo: CRUD tab/widget/data sources.</td></tr>
+              <td><span class="badge ok">+ L3c badge reale</span></td><td><span class="warn">568⚠</span></td>
+              <td>useRoomDashboardStatus fetch reale + fallback mock automatico. 11 test <span class="delta">NEW</span></td></tr>
+            <tr><td><code>admin</code></td><td class="ok">95%</td>
+              <td><div class="progress"><div class="bar" style="width:95%"></div></div></td>
+              <td><span class="badge ok">+ L2a builder Phase 7c</span></td><td><span class="warn">547⚠</span></td>
+              <td>AdminDashboardBuilderPanel + RPC admin <span class="delta">NEW</span></td></tr>
             <tr><td><code>supabase</code></td><td class="ok">100%</td>
-              <td><div class="progress"><div class="bar purple" style="width:100%"></div></div></td>
-              <td><span class="badge ok">008+009 done</span></td><td><span class="danger">605⚠⚠</span></td>
-              <td>Schema Phase 7c + admin RPCs scritti. SOPRA SOGLIA. Apply pending owner.</td></tr>
+              <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
+              <td><span class="badge ok">010 done</span></td><td><span class="danger">663⚠⚠</span></td>
+              <td>010_rooms_dashboard_status_view.sql <span class="delta">NEW</span> · 10 migrations totali</td></tr>
             <tr><td><code>betting</code></td><td class="ok">100%</td>
               <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
-              <td><span class="badge ok">Phase 5b done</span></td><td>161</td><td>Nessun cambio dal pivot.</td></tr>
+              <td><span class="badge ok">Phase 5b done</span></td><td>161</td><td>Phase 8 ora sbloccata.</td></tr>
             <tr><td><code>profile</code></td><td class="ok">95%</td>
               <td><div class="progress"><div class="bar" style="width:95%"></div></div></td>
               <td><span class="badge ok">source-ready</span></td><td>137</td><td>Nessun cambio.</td></tr>
             <tr><td><code>stats</code></td><td class="ok">100%</td>
               <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
-              <td><span class="badge purple">+ scheletri renderer</span></td><td>227</td>
-              <td>KpiCardWidget (4 modes) + TableWidget (sort/hide/rename) mock-driven.</td></tr>
+              <td><span class="badge ok">+ L3a runtime</span></td><td>281</td>
+              <td>useStatsWidgets + KPI/Table cablati. Cutover automatico per tab <span class="delta">NEW</span></td></tr>
             <tr><td><code>fascicolo</code></td><td class="ok">100%</td>
               <td><div class="progress"><div class="bar" style="width:100%"></div></div></td>
-              <td><span class="badge purple">+ scheletro renderer</span></td><td>177</td>
-              <td>DetailsCardWidget full/half mock-driven.</td></tr>
+              <td><span class="badge ok">+ L3b runtime</span></td><td>230</td>
+              <td>useDetailsWidgets + DetailsCardWidget cablato <span class="delta">NEW</span></td></tr>
             <tr><td><code>cv2-service</code></td><td class="warn">70%</td>
               <td><div class="progress"><div class="bar warn" style="width:70%"></div></div></td>
               <td><span class="badge idle">BLOCKED owner-only</span></td><td>62</td><td>Nessun cambio.</td></tr>
@@ -438,60 +260,17 @@ Vincoli:
       </div>
     </section>
 
-    <!-- PHASE 7c PROGRESS -->
-    <section id="phase7c" class="panel">
-      <div class="panel-head"><h3>Phase 7c — stato dei livelli</h3><span>shell live · runtime in attesa apply</span></div>
-      <div class="panel-body no-pad">
-        <table>
-          <thead><tr><th>Livello</th><th>Worker</th><th>Stato</th></tr></thead>
-          <tbody>
-            <tr><td><strong>L0</strong> · owner blocking</td><td>owner</td><td><span class="badge warn">⏳ in attesa</span></td></tr>
-            <tr><td><strong>L1a</strong> · supabase 008+009</td><td>altro agente</td><td><span class="badge ok">✅ done source</span></td></tr>
-            <tr><td><strong>L1b</strong> · shared widget.types.ts</td><td>io</td><td><span class="badge ok">✅ done</span></td></tr>
-            <tr><td><strong>L2a</strong> · admin builder UI</td><td>altro agente</td><td><span class="badge warn">🟡 in corso</span></td></tr>
-            <tr><td><strong>L2b</strong> · shared DashboardPage + useRoomTabs mock</td><td>io</td><td><span class="badge ok">✅ done</span></td></tr>
-            <tr><td><strong>L2c</strong> · shared Footer.tsx</td><td>nessuno</td><td><span class="badge info">🔵 ready (parte subito)</span></td></tr>
-            <tr><td><strong>L3a</strong> · stats renderer cablaggio runtime</td><td>nessuno (scheletri ready)</td><td><span class="badge info">🔵 ready dopo apply + decisione</span></td></tr>
-            <tr><td><strong>L3b</strong> · fascicolo renderer cablaggio runtime</td><td>nessuno (scheletro ready)</td><td><span class="badge info">🔵 ready dopo apply + decisione</span></td></tr>
-            <tr><td><strong>L3c</strong> · rooms badge swap reale</td><td>nessuno</td><td><span class="badge info">🔵 ready dopo apply + view</span></td></tr>
-            <tr><td><strong>L4</strong> · Phase 8 betting v2</td><td>nessuno</td><td><span class="badge idle">⏸ dopo L2a + apply</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- OPEN QUESTIONS -->
     <section id="openq" class="panel">
-      <div class="panel-head"><h3>Open Questions aperte</h3><span>5 root · 3 moduli (gemelle)</span></div>
+      <div class="panel-head"><h3>Open Questions aperte (3 root)</h3><span>tutti design connettori — priorità Q1 owner</span></div>
       <div class="panel-body">
         <table>
-          <thead><tr><th>Cat</th><th>Domanda</th><th>Owner risposta</th></tr></thead>
+          <thead><tr><th>#</th><th>Cat</th><th>Domanda</th><th>Priorità Q1</th></tr></thead>
           <tbody>
-            <tr><td><span class="badge warn">DECISIONE</span></td><td>Data sources oltre <code>timer</code> (CV2/robot_stats/altre)</td><td>Owner + design pass</td></tr>
-            <tr><td><span class="badge warn">DECISIONE</span></td><td>Strategia migrazione <code>stats</code>/<code>fascicolo</code> hardcoded → widget renderer</td><td>Owner (sblocca L3a/L3b)</td></tr>
-            <tr><td><span class="badge warn">DECISIONE</span></td><td>Footer position: fixed vs end-of-scroll</td><td>Owner (sblocca L2c finalizzazione)</td></tr>
-            <tr><td><span class="badge warn">DECISIONE</span></td><td>Tipologie tabella 2 e 3 (per ora solo 1)</td><td>Owner (può rimanere TODO)</td></tr>
-            <tr><td><span class="badge warn">DECISIONE</span></td><td>Conferma: "Scommetti" non-eliminabile quando betting attivo</td><td>Owner (conferma — già enforcement in 008)</td></tr>
-            <tr><td><span class="badge ok">RISOLTO</span></td><td>Schema SQL Phase 7c (BLOCCANTE) → scritto in 008</td><td>Worker supabase ✅</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ROADMAP -->
-    <section id="roadmap" class="panel">
-      <div class="panel-head"><h3>Roadmap fasi</h3><span>+1 nuova fase: 7c</span></div>
-      <div class="panel-body no-pad">
-        <table>
-          <thead><tr><th>Fase</th><th>Descrizione</th><th>Stato</th></tr></thead>
-          <tbody>
-            <tr><td>0–6</td><td>Setup + Auth + Schema source + Shared + Rooms + Betting v1 + Profile</td><td><span class="badge ok">done</span></td></tr>
-            <tr><td>7a</td><td>Admin dashboard (CRUD base)</td><td><span class="badge warn">~85% + 7c in scrittura</span></td></tr>
-            <tr><td>7b</td><td>CV2 service / canvas</td><td><span class="badge idle">BLOCKED owner-only</span></td></tr>
-            <tr><td class="purple"><strong>7c</strong></td><td><strong>Configurable dashboards per-room</strong></td><td><span class="badge purple">shell + scheletri done (mock)</span></td></tr>
-            <tr><td>8</td><td>Betting v2 funzionante</td><td><span class="badge idle">dopo 7a + apply</span></td></tr>
-            <tr><td>9</td><td>Deploy Vercel + Sentry</td><td><span class="badge idle">pending</span></td></tr>
-            <tr><td>10</td><td>QA + v1 release</td><td><span class="badge idle">pending</span></td></tr>
+            <tr><td>1</td><td><span class="badge warn">DESIGN</span></td><td>Connettore <code>robot_stats</code> per widget (mapper widget→robot/metric, aggregazione leaderboard, schema config jsonb)</td><td>🥇 1° · sblocca KPI live</td></tr>
+            <tr><td>2</td><td><span class="badge warn">DESIGN</span></td><td>Connettore <code>cv2_frames</code> (throttling, aggregazione finestra mobile)</td><td>🥈 2° · dopo robot_stats</td></tr>
+            <tr><td>3</td><td><span class="badge warn">DESIGN</span></td><td>Connettore API esterne (Edge Function middleware, CORS, secrets)</td><td>🥉 3° · v3 quando ci sono room non-robot</td></tr>
+            <tr><td>—</td><td><span class="badge ok">RISOLTE</span></td><td>5 DECISIONI owner Q1-Q5 (#9) + BLOCCANTE schema 008 (altro agente)</td><td>tutti chiusi</td></tr>
           </tbody>
         </table>
       </div>
@@ -499,18 +278,20 @@ Vincoli:
 
     <!-- RISCHI -->
     <section id="rischi" class="panel">
-      <div class="panel-head"><h3>Segnali di rischio</h3><span>3 ALTI · 2 MEDI · 2 RISOLTI</span></div>
+      <div class="panel-head"><h3>Segnali di rischio</h3><span>2 ALTI · 4 MEDI · 3 RISOLTI</span></div>
       <div class="panel-body no-pad">
         <table>
           <thead><tr><th>Segnale</th><th>Moduli</th><th>Priorità</th></tr></thead>
           <tbody>
-            <tr><td>🟠 Apply Supabase remoto 001-009 non eseguito</td><td>supabase + consumer</td><td><span class="badge warn">ALTA</span></td></tr>
-            <tr><td>🟠 110 file non committati (governance + Phase 7c shell + admin builder progress)</td><td>root</td><td><span class="badge warn">ALTA</span></td></tr>
-            <tr><td>🟠 5 DECISIONI owner-driven aperte (sblocca cascata L3)</td><td>root</td><td><span class="badge warn">ALTA</span></td></tr>
-            <tr><td>🟡 5 WORK_LOG sopra soglia 400 (supabase 605, root 530, rooms 517, admin 495, shared 452)</td><td>vari</td><td><span class="badge info">MEDIA</span></td></tr>
+            <tr><td>🟠 Apply Supabase remoto 001-010 non eseguito (10 migration scritte, 0 applicate remoto)</td><td>supabase + consumer</td><td><span class="badge warn">ALTA</span></td></tr>
+            <tr><td>🟠 121 file M/untracked non committati (massive commit raccomandato)</td><td>root</td><td><span class="badge warn">ALTA</span></td></tr>
+            <tr><td>🟡 3 OPEN_Q design data sources aperte (robot_stats prio 1) — bloccano widget con dati live reali</td><td>supabase + admin</td><td><span class="badge info">MEDIA</span></td></tr>
+            <tr><td>🟡 5 WORK_LOG sopra soglia 400 — compaction prioritaria</td><td>supabase 663, root 615, rooms 568, shared 565, admin 547</td><td><span class="badge info">MEDIA</span></td></tr>
             <tr><td>🟡 Bootstrap admin_users necessario post-apply</td><td>auth, admin</td><td><span class="badge info">MEDIA</span></td></tr>
-            <tr><td>✅ BLOCCANTE Phase 7c schema → RISOLTO su file (apply pending)</td><td>supabase</td><td><span class="badge ok">RISOLTO</span></td></tr>
-            <tr><td>✅ Build/lint/test verdi · 5 moduli al 100%</td><td>tutti</td><td><span class="badge ok">RISOLTO</span></td></tr>
+            <tr><td>🟡 Warning build chunk JS > 500kB (code-splitting in Phase 9)</td><td>shared</td><td><span class="badge info">BASSA</span></td></tr>
+            <tr><td>✅ BLOCCANTE Phase 7c schema → RISOLTO (008+009+010)</td><td>supabase</td><td><span class="badge ok">RISOLTO</span></td></tr>
+            <tr><td>✅ Phase 7c runtime cablaggio (L2c + L3a + L3b + L3c + L2a) tutti done</td><td>shared/stats/fascicolo/rooms/admin</td><td><span class="badge ok">RISOLTO</span></td></tr>
+            <tr><td>✅ Build/lint/test verdi + 7 moduli al 100%</td><td>tutti</td><td><span class="badge ok">RISOLTO</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -518,20 +299,20 @@ Vincoli:
 
     <!-- WORK LOG -->
     <section id="worklog" class="panel">
-      <div class="panel-head"><h3>Work Log (righe per WL)</h3><span>5 WL ⚠⚠ sopra soglia 400</span></div>
+      <div class="panel-head"><h3>Work Log (righe per WL)</h3><span>5 WL ⚠⚠ sopra soglia 400 — compaction prioritaria</span></div>
       <div class="panel-body no-pad">
         <table>
           <thead><tr><th>WL</th><th>Righe</th><th>Stato</th></tr></thead>
           <tbody>
-            <tr><td><code>supabase</code></td><td><span class="danger">605</span></td><td><span class="badge danger">OLTRE soglia — compaction prioritaria</span></td></tr>
-            <tr><td><code>root WORK_LOG.md</code></td><td><span class="danger">530</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
-            <tr><td><code>rooms</code></td><td><span class="danger">517</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
-            <tr><td><code>admin</code></td><td><span class="danger">495</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
-            <tr><td><code>shared</code></td><td><span class="danger">452</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
+            <tr><td><code>supabase</code></td><td><span class="danger">663</span></td><td><span class="badge danger">OLTRE soglia — compaction prioritaria</span></td></tr>
+            <tr><td><code>root WORK_LOG.md</code></td><td><span class="danger">615</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
+            <tr><td><code>rooms</code></td><td><span class="danger">568</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
+            <tr><td><code>shared</code></td><td><span class="danger">565</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
+            <tr><td><code>admin</code></td><td><span class="danger">547</span></td><td><span class="badge danger">OLTRE soglia</span></td></tr>
+            <tr><td><code>stats</code></td><td><span class="warn">281</span></td><td><span class="badge ok">ok</span></td></tr>
             <tr><td><code>auth</code></td><td>273</td><td><span class="badge ok">ok</span></td></tr>
-            <tr><td><code>stats</code></td><td>227</td><td><span class="badge ok">ok</span></td></tr>
+            <tr><td><code>fascicolo</code></td><td>230</td><td><span class="badge ok">ok</span></td></tr>
             <tr><td><code>stream</code></td><td>216</td><td><span class="badge ok">ok</span></td></tr>
-            <tr><td><code>fascicolo</code></td><td>177</td><td><span class="badge ok">ok</span></td></tr>
             <tr><td><code>betting</code></td><td>161</td><td><span class="badge ok">ok</span></td></tr>
             <tr><td><code>profile</code></td><td>137</td><td><span class="badge ok">ok</span></td></tr>
             <tr><td><code>cv2-service</code></td><td>62</td><td><span class="badge ok">ok</span></td></tr>
@@ -545,16 +326,95 @@ Vincoli:
       <div class="panel-head"><h3>Priorità owner immediate</h3><span>3 azioni sequenziali</span></div>
       <div class="panel-body">
         <ol style="color:var(--muted);font-size:13px;line-height:1.8;margin:0;padding-left:20px">
-          <li><strong>Rispondere alle 5 DECISIONI</strong> in root <code>OPEN_QUESTIONS.md</code>. Costo basso, sblocca L3 (stats/fascicolo migrazione strategy + footer position).</li>
-          <li><strong>Commit massivo</strong>: <code>git add -A &amp;&amp; git commit -m "feat: phase 7c shell + widget skeletons + admin builder progress"</code> (~110 file).</li>
-          <li><strong>Apply Supabase 001-009 + bootstrap admin_users</strong> — sblocca rendering reale dei widget e tutti i fetch consumer.</li>
+          <li><strong>Commit massivo</strong> — 121 file pronti, l'intero runtime Phase 7c è cablato.<br>
+            <code>git add -A &amp;&amp; git commit -m "feat: phase 7c runtime complete - widget renderers + dashboard view 010 + admin builder + footer"</code></li>
+          <li><strong>Apply Supabase 001-010 + bootstrap admin_users</strong> — sblocca i widget configurati dall'admin con dati reali (oggi gira su mock + fallback automatico, ma il design è già pronto per produzione).</li>
+          <li><strong>Chiusura OPEN_Q design <code>robot_stats</code></strong> — sblocca i KPI live sulla pagina sala robot. Dopo questa, una nuova migration 011 estende <code>widget_data_sources.kind</code> con <code>'robot_stats'</code> + mapper widget.</li>
         </ol>
-        <p style="color:var(--muted);font-size:12px;margin-top:14px">Una volta fatte, puoi lanciare in <strong>parallelo</strong> i Worker della sezione "🟢 Fasi parallele ORA": L2c (Footer), L3a (stats runtime), L3b (fascicolo runtime), L3c (rooms badge reale). L2a (admin) è già in corso. L4 (Phase 8 betting v2) viene dopo.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:14px">Quando il commit + apply sono fatti, puoi lanciare in parallelo: <strong>Worker `supabase` design `robot_stats`</strong> (sblocca KPI live) + <strong>Worker Phase 8 betting v2</strong> (placement scommesse). I prompt sono nella sezione sotto.</p>
       </div>
     </section>
 
+    <!-- PROMPT PROSSIMI WORKER -->
+    <section id="prompt-next">
+      <h3 style="font-size:18px;margin-bottom:14px">📋 Prompt prossimi Worker</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Espandi per copiare i prompt self-contained.</p>
+
+      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0">
+        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt — Worker supabase: design connettore robot_stats (migration 011)</summary>
+        <div style="padding:0 14px 14px">
+<pre>Sei Worker del modulo `supabase`. Leggi `supabase/CLAUDE.md`, `supabase/WORK_LOG.md` ultima entry, root `OPEN_QUESTIONS.md` entry "Design connettore `robot_stats`" + `FUTURE_DEVELOPMENTS.md` sezione "Data sources oltre `timer`".
+
+Prerequisito: schema 008+009+010 in sorgente. Apply remoto NON è prerequisito (è azione owner indipendente).
+
+Obiettivo: scrivere `supabase/migrations/011_data_source_robot_stats.sql` che estende `widget_data_sources` per supportare connettore `'robot_stats'`:
+1) Drop+recreate check constraint su `widget_data_sources.kind` per includere `'robot_stats'`.
+2) Documentare il formato `config` jsonb atteso per kind=robot_stats:
+   `{ robot_id: text, metric: 'correct_packages'|'discarded_packages'|'accuracy_pct'|'minutes_worked'|'status', aggregation?: 'sum'|'avg'|'max'|'min' }`.
+   Validazione via CHECK constraint sui campi obbligatori (robot_id + metric in lista valida).
+3) Trigger / function di validazione: se `kind='robot_stats'`, verifica che `config->>'robot_id'` esista in `robots`; rifiuta con messaggio chiaro se no.
+4) Nessuna nuova RPC admin: il CRUD di `widget_data_sources` esistente in 008 funziona anche per il nuovo kind.
+5) Aggiorna `supabase/schema.md` con esempio del nuovo connettore + `supabase.types.ts` se servono nuovi Row.
+
+Vincoli:
+- Solo dentro `supabase/` (+ `src/shared/lib/supabase.types.ts` se serve).
+- Mai service_role frontend.
+- Migration immutable: file 011 nuovo, non modificare 001-010.
+- Scrivi Plan in WORK_LOG.md PRIMA del codice, Consuntivo dopo.
+- Verifica `npm run build`, `npm run lint`, `npm run test -- --run` verdi.</pre>
+        </div>
+      </details>
+
+      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
+        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt — Worker stats/fascicolo: hook useDataSourceValue (robot_stats reale)</summary>
+        <div style="padding:0 14px 14px">
+<pre>Sei Worker del modulo `stats` (oppure shared se promuovi il hook a condiviso). Leggi `src/features/stats/CLAUDE.md`, `src/features/stats/WORK_LOG.md` ultima entry, `src/shared/lib/widget.types.ts`.
+
+Prerequisito: migration 011 applicata + Row types rigenerati. Lo schema `widget_data_sources` ora supporta `kind='robot_stats'`.
+
+Obiettivo: implementare `useDataSourceValue(dataSourceId, mode)` (in stats/ o shared/hooks/) che risolve un binding WidgetValueBinding {mode: 'data_source'} in stringa formattata, gestendo:
+1) `kind='timer'` (già spec'd v1): incremento via setInterval, format hh:mm:ss.
+2) `kind='robot_stats'` (nuovo): fetch `robot_stats` corrente per robot_id+metric+aggregation. Realtime subscription opzionale per metric dinamiche (correct_packages, discarded_packages, accuracy_pct).
+3) Cleanup interval/subscription su unmount.
+4) Errore controllato (no throw): se data_source manca → mostra "—" o placeholder.
+
+In `KpiCardWidget.tsx` e `TableWidget.tsx` (stats), `DetailsCardWidget.tsx` (fascicolo): sostituire il placeholder "Connettore non ancora disponibile" con la chiamata al hook quando binding.mode === 'data_source'.
+
+Vincoli:
+- Solo dentro stats/ (+ fascicolo/ + eventualmente shared/hooks/).
+- Tipi widget DA shared/lib/widget.types.
+- Plan + Consuntivo in WORK_LOG.
+- Verifica build/lint/test verdi.</pre>
+        </div>
+      </details>
+
+      <details style="background:#161616;border:1px solid var(--line);border-radius:6px;padding:0;margin-top:10px">
+        <summary style="color:var(--blue);cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;list-style:none">📋 Prompt — Worker betting: Phase 8 placement scommesse</summary>
+        <div style="padding:0 14px 14px">
+<pre>Sei Worker del modulo `betting`. Leggi `src/features/betting/CLAUDE.md` (Phase 5b done), `src/features/betting/WORK_LOG.md` ultima entry, root `CLAUDE.md` Roadmap Phase 8 + "Betting Market Decisions".
+
+Prerequisito: apply Supabase 001-009 + bootstrap admin_users. Phase 7a admin completo.
+
+Obiettivo: trasformare BettingTab da display-only a funzionale:
+1) RPC server-side `place_bet(market_id, option_id, amount)` (nuova migration `012_place_bet_rpc.sql` — coordina con Worker supabase). Atomic: deduce coins + crea user_bet + verifica market open.
+2) MarketCard.tsx: pulsanti "Disponibile in v2" funzionali con input coin amount.
+3) Realtime: subscription a betting_markets/options/user_bets per quote pool dinamiche.
+4) Risoluzione: manual = admin lo risolve da AdminMarketsPanel; automatic = trigger Supabase che legge robot_stats allo closes_at.
+5) Fee per-market: applicare fee_percent al payout pool.
+6) Test: estensione BettingTab.test.tsx + nuovi su placement + payout.
+
+Vincoli:
+- Frontend solo betting/. Lato SQL: cross-module supabase autorizzato.
+- Mai service_role frontend.
+- Fee/close/resolution PER-MARKET.
+- Plan + Consuntivo in WORK_LOG.
+- Verifica build/lint/test verdi.</pre>
+        </div>
+      </details>
+    </section>
+
     <footer class="dash-foot">
-      Generata dall'Ispettore #9 · 2026-05-23 22:00 · BetOnLiveStream<br>
+      Generata dall'Ispettore #10 · 2026-05-24 14:15 · BetOnLiveStream<br>
       Repo dashboard pubblica: <a href="https://github.com/zh-95/BetOnLiveStream-dashboard">zh-95/BetOnLiveStream-dashboard</a> · <a href="https://zh-95.github.io/BetOnLiveStream-dashboard/">GitHub Pages</a>
     </footer>
   </main>
